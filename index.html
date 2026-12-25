@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#bfe3ea">
+  <meta name="description" content="Cloudberry Café — an easygoing sky-island tycoon. Build treat shops, welcome guests, and grow at your own pace.">
+  <title>Cloudberry Café — Easygoing Sky Island Tycoon</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%232f6b55'/%3E%3Ccircle cx='18' cy='27' r='8' fill='%23ff8b78'/%3E%3Ccircle cx='30' cy='27' r='8' fill='%23ff8b78'/%3E%3Ccircle cx='24' cy='19' r='8' fill='%23ff9b87'/%3E%3Ccircle cx='24' cy='32' r='9' fill='%23ff7f6a'/%3E%3Cpath d='M24 12c3-6 9-6 11-3-2 4-6 6-11 6z' fill='%23bfe39a'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-sky" aria-hidden="true"><span class="sky-glow"></span></div>
+
+  <div class="app" id="app">
+    <header class="topbar" aria-label="Café overview">
+      <div class="brand">
+        <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+        <div class="brand-copy">
+          <strong class="brand-name">Cloudberry Café</strong>
+          <span class="brand-sub">Sky island tycoon</span>
+        </div>
+      </div>
+
+      <div class="stats" role="group" aria-label="Café stats">
+        <div class="stat stat-coins" id="coinPill" aria-label="Coins">
+          <span class="stat-icon" id="coinIcon" aria-hidden="true"></span>
+          <span class="stat-copy"><span class="stat-label">Coins</span><strong id="coinValue">30</strong></span>
+        </div>
+        <div class="stat" aria-label="Guests served">
+          <span class="stat-icon stat-icon-heart" id="guestIcon" aria-hidden="true"></span>
+          <span class="stat-copy"><span class="stat-label">Served</span><strong id="guestValue">0</strong></span>
+        </div>
+        <div class="stat" aria-label="Island day">
+          <span class="stat-icon stat-icon-sun" id="dayIcon" aria-hidden="true"></span>
+          <span class="stat-copy"><span class="stat-label">Island</span><strong id="dayValue">Day 1</strong></span>
+        </div>
+      </div>
+
+      <div class="level-card" aria-label="Island level">
+        <span class="level-badge"><i id="levelStar" aria-hidden="true"></i><b id="levelValue">Lv. 1</b></span>
+        <div class="xp-wrap">
+          <div class="xp-top"><span>Island star</span><span id="xpValue">0 / 20 XP</span></div>
+          <div class="xp-bar" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><i id="xpFill"></i></div>
+        </div>
+      </div>
+
+      <div class="top-icons">
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Sound on" title="Sound on"></button>
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="How to play" title="How to play"></button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel quests-panel" aria-label="Little wins">
+        <div class="panel-heading">
+          <span class="heading-bloom" id="questHeadingIcon" aria-hidden="true"></span>
+          <div>
+            <h1>Little wins</h1>
+            <p>Tiny goals. Sweet rewards.</p>
+          </div>
+        </div>
+        <div class="quest-list" id="questList"></div>
+        <div class="easy-promise">
+          <span class="promise-heart" id="promiseHeart" aria-hidden="true"></span>
+          <div>
+            <strong>Easygoing, always</strong>
+            <p>No timers. No losing. Your café only grows.</p>
+            <span class="income-line"><i id="incomeIcon" aria-hidden="true"></i><span id="incomeRate">0 coins / min</span></span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="center" aria-label="Cloudberry Island">
+        <div class="world-card">
+          <div class="world" id="world" aria-label="Cloudberry Island scene">
+            <div class="stage" id="stage">
+              <!-- island art -->
+              <svg class="island-svg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#abe39d"/><stop offset=".55" stop-color="#86cf88"/><stop offset="1" stop-color="#6fbf7c"/>
+                  </linearGradient>
+                  <linearGradient id="gCliff" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c68d6b"/><stop offset=".55" stop-color="#ad7257"/><stop offset="1" stop-color="#8c5a46"/>
+                  </linearGradient>
+                  <linearGradient id="gPath" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f7e6c5"/><stop offset="1" stop-color="#edd3aa"/>
+                  </linearGradient>
+                  <linearGradient id="gBasin" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fbf0df"/><stop offset="1" stop-color="#dcc7aa"/>
+                  </linearGradient>
+                  <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#b9eef5"/><stop offset="1" stop-color="#7bcfe3"/>
+                  </linearGradient>
+                  <linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#9a6a4c"/><stop offset="1" stop-color="#7b503c"/>
+                  </linearGradient>
+                  <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#d8a170"/><stop offset="1" stop-color="#b97e55"/>
+                  </linearGradient>
+                  <radialGradient id="gBerry" cx=".35" cy=".3" r=".8">
+                    <stop offset="0" stop-color="#ffa896"/><stop offset=".6" stop-color="#ff8370"/><stop offset="1" stop-color="#ef655f"/>
+                  </radialGradient>
+                  <radialGradient id="gCanopy" cx=".38" cy=".3" r=".8">
+                    <stop offset="0" stop-color="#abe5a1"/><stop offset="1" stop-color="#63b77c"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- far sky details -->
+                <g class="far-sky">
+                  <g class="balloon" transform="translate(678 88)">
+                    <path d="M0 -30 C20 -30 30 -12 24 4 C19 16 8 22 0 30 C-8 22 -19 16 -24 4 C-30 -12 -20 -30 0 -30Z" fill="#ff9b85"/>
+                    <path d="M0 -30 C10 -30 18 -14 12 4 C8 16 3 22 0 30 C-3 22 -8 16 -12 4 C-18 -14 -10 -30 0 -30Z" fill="#ffe3a9"/>
+                    <path d="M-24 4 C-10 12 10 12 24 4" stroke="#fff3da" stroke-width="2.5" fill="none"/>
+                    <rect x="-7" y="33" width="14" height="10" rx="3" fill="#9b654c"/>
+                    <path d="M-8 29 L-6 34 M8 29 L6 34" stroke="#7d4f3c" stroke-width="2"/>
+                  </g>
+                  <g stroke="#5e7e86" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5">
+                    <path d="M204 76 q7 -7 14 0 q7 -7 14 0"/>
+                    <path d="M242 96 q5 -5 10 0 q5 -5 10 0"/>
+                  </g>
+                  <!-- distant floating island -->
+                  <g class="mini-isle" transform="translate(98 96)">
+                    <path d="M-36 0 C-28 22 -12 26 0 38 C12 26 28 22 36 0Z" fill="#b98063"/>
+                    <ellipse cx="0" cy="0" rx="37" ry="11" fill="#93d290"/>
+                    <path d="M-2 0 L-2 -20" stroke="#8a5e44" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="-7" cy="-25" r="9" fill="#77c58a"/><circle cx="4" cy="-29" r="10" fill="#8ed49a"/><circle cx="2" cy="-20" r="8" fill="#6fbd84"/>
+                    <ellipse cx="0" cy="34" rx="26" ry="8" fill="#ffffff" opacity=".75"/>
+                  </g>
+                  <g class="cloud cloud-a" transform="translate(135 146)" fill="#ffffff" opacity=".8">
+                    <ellipse cx="0" cy="16" rx="55" ry="15"/><circle cx="-24" cy="6" r="18"/><circle cx="4" cy="-2" r="24"/><circle cx="30" cy="8" r="16"/>
+                  </g>
+                  <g class="cloud cloud-b" transform="translate(742 202)" fill="#ffffff" opacity=".72">
+                    <ellipse cx="0" cy="14" rx="46" ry="13"/><circle cx="-20" cy="5" r="16"/><circle cx="4" cy="-2" r="21"/><circle cx="27" cy="7" r="14"/>
+                  </g>
+                  <g class="cloud cloud-c" transform="translate(240 62)" fill="#ffffff" opacity=".6">
+                    <ellipse cx="0" cy="10" rx="36" ry="10"/><circle cx="-15" cy="3" r="13"/><circle cx="5" cy="-2" r="17"/><circle cx="22" cy="5" r="12"/>
+                  </g>
+                </g>
+
+                <!-- cliff -->
+                <path d="M68 304 C92 386 232 438 400 438 C568 438 708 386 732 304 C718 384 672 426 590 452 C552 488 486 528 400 528 C314 528 248 488 210 452 C128 426 82 384 68 304Z" fill="url(#gCliff)"/>
+                <path d="M150 404 C230 448 310 458 360 488 C372 498 380 510 400 512 C420 510 428 498 440 488 C490 458 570 448 650 404 C620 450 522 505 400 510 C278 505 180 450 150 404Z" fill="#f0bf96" opacity=".32"/>
+                <path d="M100 354 C130 398 174 424 214 440 C238 462 262 486 294 500 C250 478 192 452 154 420 C128 398 110 376 100 354Z" fill="#74493b" opacity=".25"/>
+                <path d="M700 354 C670 398 626 424 586 440 C562 462 538 486 506 500 C550 478 608 452 646 420 C672 398 690 376 700 354Z" fill="#74493b" opacity=".22"/>
+                <g stroke="#754a3b" stroke-width="2.5" fill="none" opacity=".42" stroke-linecap="round">
+                  <path d="M246 470 l8 14 l-5 9"/><path d="M560 462 l-7 12 l4 10"/><path d="M344 502 l5 9"/><path d="M470 500 l-4 10"/>
+                </g>
+                <g fill="#ffe0b0" opacity=".45">
+                  <circle cx="196" cy="454" r="3"/><circle cx="612" cy="446" r="3"/><circle cx="276" cy="482" r="2.5"/><circle cx="524" cy="480" r="2.5"/>
+                </g>
+
+                <!-- clouds behind side -->
+                <g class="cloud cloud-d" transform="translate(28 405)" fill="#ffffff" opacity=".82">
+                  <ellipse cx="0" cy="18" rx="68" ry="17"/><circle cx="-30" cy="6" r="21"/><circle cx="4" cy="-2" r="28"/><circle cx="36" cy="9" r="19"/>
+                </g>
+                <g class="cloud cloud-e" transform="translate(778 418)" fill="#ffffff" opacity=".82">
+                  <ellipse cx="0" cy="18" rx="64" ry="17"/><circle cx="-28" cy="6" r="20"/><circle cx="4" cy="-2" r="27"/><circle cx="34" cy="9" r="18"/>
+                </g>
+
+                <!-- grass -->
+                <ellipse cx="400" cy="310" rx="334" ry="137" fill="#4da06e"/>
+                <ellipse cx="400" cy="300" rx="332" ry="134" fill="url(#gGrass)"/>
+                <ellipse cx="384" cy="266" rx="262" ry="86" fill="#ffffff" opacity=".10"/>
+                <path d="M110 362 C172 414 280 434 400 434 C520 434 628 414 690 362" stroke="#d4f3c2" stroke-width="5" fill="none" opacity=".48" stroke-linecap="round"/>
+                <path d="M98 368 q8 18 4 30 M122 386 q6 16 1 26 M676 386 q10 12 5 24 M698 366 q8 16 3 27" stroke="#4c9d6b" stroke-width="6" stroke-linecap="round" fill="none" opacity=".85"/>
+
+                <!-- trees behind shops -->
+                <g transform="translate(78 326)">
+                  <path d="M-2 4 C-4 -24 2 -44 4 -66 L14 -66 C12 -42 14 -20 12 4Z" fill="url(#gTrunk)"/>
+                  <circle cx="8" cy="-92" r="42" fill="url(#gCanopy)"/>
+                  <circle cx="-22" cy="-76" r="28" fill="#77c58a"/>
+                  <circle cx="38" cy="-74" r="26" fill="#69b980"/>
+                  <circle cx="2" cy="-116" r="25" fill="#9de09a" opacity=".9"/>
+                  <g fill="#ffd66b"><circle cx="-14" cy="-98" r="4"/><circle cx="26" cy="-108" r="3.5"/><circle cx="36" cy="-86" r="3"/></g>
+                  <g fill="#ff9c8e"><circle cx="-2" cy="-78" r="3.5"/><circle cx="18" cy="-70" r="3"/></g>
+                </g>
+                <g transform="translate(724 318) scale(-1 1)">
+                  <path d="M-2 4 C-4 -24 2 -44 4 -66 L14 -66 C12 -42 14 -20 12 4Z" fill="url(#gTrunk)"/>
+                  <circle cx="8" cy="-92" r="40" fill="url(#gCanopy)"/>
+                  <circle cx="-20" cy="-76" r="27" fill="#77c58a"/>
+                  <circle cx="36" cy="-74" r="25" fill="#69b980"/>
+                  <circle cx="2" cy="-114" r="24" fill="#9de09a" opacity=".9"/>
+                  <g fill="#ffd66b"><circle cx="-12" cy="-96" r="4"/><circle cx="24" cy="-106" r="3.5"/><circle cx="34" cy="-84" r="3"/></g>
+                </g>
+
+                <!-- paths -->
+                <g fill="none" stroke="#b99268" stroke-width="48" stroke-linecap="round" opacity=".26">
+                  <path d="M400 386 L400 452"/>
+                  <path d="M338 340 Q318 334 292 337"/>
+                  <path d="M462 340 Q482 334 508 337"/>
+                  <path d="M330 354 Q276 370 224 388"/>
+                  <path d="M470 354 Q524 370 576 388"/>
+                  <path d="M352 374 Q322 412 300 440"/>
+                  <path d="M448 374 Q478 412 500 440"/>
+                </g>
+                <g fill="none" stroke="url(#gPath)" stroke-width="40" stroke-linecap="round">
+                  <path d="M400 386 L400 452"/>
+                  <path d="M338 340 Q318 334 292 337"/>
+                  <path d="M462 340 Q482 334 508 337"/>
+                  <path d="M330 354 Q276 370 224 388"/>
+                  <path d="M470 354 Q524 370 576 388"/>
+                  <path d="M352 374 Q322 412 300 440"/>
+                  <path d="M448 374 Q478 412 500 440"/>
+                </g>
+                <ellipse cx="400" cy="342" rx="100" ry="47" fill="#cba678" opacity=".4"/>
+                <ellipse cx="400" cy="337" rx="98" ry="45" fill="url(#gPath)"/>
+                <g fill="#e3c79c" opacity=".85">
+                  <ellipse cx="342" cy="360" rx="11" ry="4"/><ellipse cx="380" cy="368" rx="12" ry="4"/><ellipse cx="420" cy="368" rx="12" ry="4"/><ellipse cx="458" cy="360" rx="11" ry="4"/><ellipse cx="318" cy="340" rx="9" ry="3.5"/><ellipse cx="482" cy="340" rx="9" ry="3.5"/>
+                </g>
+                <g fill="#fff5e0" opacity=".6">
+                  <ellipse cx="356" cy="374" rx="7" ry="2.6"/><ellipse cx="402" cy="380" rx="8" ry="2.8"/><ellipse cx="444" cy="374" rx="7" ry="2.6"/>
+                  <circle cx="272" cy="370" r="3"/><circle cx="256" cy="377" r="2.4"/><circle cx="544" cy="371" r="3"/><circle cx="560" cy="378" r="2.4"/>
+                </g>
+
+                <!-- bridge at the entrance -->
+                <g class="bridge">
+                  <rect x="376" y="438" width="48" height="86" rx="8" fill="#9c6849" opacity=".35"/>
+                  <rect x="380" y="438" width="40" height="86" rx="6" fill="url(#gWood)"/>
+                  <g stroke="#9f6a48" stroke-width="2.5" opacity=".65">
+                    <path d="M381 452 H419"/><path d="M381 466 H419"/><path d="M381 480 H419"/><path d="M381 494 H419"/><path d="M381 508 H419"/>
+                  </g>
+                  <g fill="#8b5c43"><circle cx="381" cy="444" r="4"/><circle cx="419" cy="444" r="4"/><circle cx="381" cy="518" r="4"/><circle cx="419" cy="518" r="4"/></g>
+                  <g fill="none" stroke="#f4deb5" stroke-width="3" stroke-linecap="round">
+                    <path d="M376 446 C368 470 368 494 376 516"/><path d="M424 446 C432 470 432 494 424 516"/>
+                  </g>
+                </g>
+
+                <!-- central cloudberry fountain -->
+                <g class="fountain" transform="translate(400 342)">
+                  <ellipse cx="0" cy="6" rx="54" ry="15" fill="#6b8e79" opacity=".24"/>
+                  <path d="M-52 -4 C-48 14 48 14 52 -4 L46 8 C30 22 -30 22 -46 8Z" fill="#d8c3a4"/>
+                  <ellipse cx="0" cy="-4" rx="52" ry="15" fill="url(#gBasin)"/>
+                  <ellipse cx="0" cy="-5" rx="43" ry="11" fill="url(#gWater)"/>
+                  <ellipse cx="-12" cy="-8" rx="14" ry="3" fill="#ffffff" opacity=".45"/>
+                  <path d="M-8 0 C-12 -22 -8 -42 -5 -50 L5 -50 C8 -42 12 -22 8 0Z" fill="#e7d5b9"/>
+                  <path d="M4 0 C6 -20 6 -36 8 -48 L10 -48 C11 -32 12 -16 11 0Z" fill="#cbb393" opacity=".8"/>
+                  <path d="M-31 -58 C-24 -46 24 -46 31 -58 L25 -46 C14 -38 -14 -38 -25 -46Z" fill="#d8c3a4"/>
+                  <ellipse cx="0" cy="-58" rx="31" ry="10" fill="url(#gBasin)"/>
+                  <ellipse cx="0" cy="-59" rx="23" ry="6.5" fill="url(#gWater)"/>
+                  <path d="M-28 -59 C-36 -50 -36 -36 -32 -26 M28 -59 C36 -50 36 -36 32 -26" fill="none" stroke="#c8f2f7" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+                  <g fill="#d5f6fa"><circle cx="-35" cy="-22" r="2.6"/><circle cx="35" cy="-22" r="2.6"/><circle cx="-27" cy="-42" r="1.8"/><circle cx="27" cy="-42" r="1.8"/></g>
+                  <!-- cloudberry cluster -->
+                  <g transform="translate(0 -72)">
+                    <path d="M0 -10 C4 -23 16 -26 24 -22 C21 -12 12 -6 4 -5Z" fill="#6cba7f"/>
+                    <path d="M-2 -8 C-8 -22 -22 -22 -28 -16 C-22 -8 -12 -4 -4 -4Z" fill="#86cd8d"/>
+                    <circle cx="-9" cy="0" r="11" fill="url(#gBerry)"/><circle cx="9" cy="0" r="11" fill="url(#gBerry)"/><circle cx="0" cy="-10" r="12" fill="url(#gBerry)"/><circle cx="0" cy="8" r="12" fill="url(#gBerry)"/>
+                    <g fill="#ffd9cf" opacity=".8"><circle cx="-10" cy="-4" r="2"/><circle cx="5" cy="-14" r="2.2"/><circle cx="-3" cy="4" r="2"/><circle cx="11" cy="-4" r="1.6"/></g>
+                  </g>
+                  <g fill="#ffffff" opacity=".85">
+                    <path d="M46 -74 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5 -5.5 -5.5 -2.5 5.5 -2.5Z"/>
+                    <path d="M-48 -38 l1.8 4 4 1.8 -4 1.8 -1.8 4 -1.8 -4 -4 -1.8 4 -1.8Z" opacity=".7"/>
+                  </g>
+                </g>
+
+                <!-- garden details -->
+                <g class="garden">
+                  <!-- small bottom trees -->
+                  <g transform="translate(124 420)">
+                    <path d="M-1 2 L-1 -16" stroke="#8b6047" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="0" cy="-26" r="17" fill="#69b980"/><circle cx="-10" cy="-19" r="11" fill="#7fcb8d"/><circle cx="11" cy="-20" r="11" fill="#59ad78"/>
+                  </g>
+                  <g transform="translate(676 420)">
+                    <path d="M1 2 L1 -17" stroke="#8b6047" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="0" cy="-27" r="18" fill="#69b980"/><circle cx="11" cy="-20" r="11" fill="#7fcb8d"/><circle cx="-11" cy="-20" r="11" fill="#59ad78"/>
+                  </g>
+                  <!-- bushes -->
+                  <g fill="#62b27a"><circle cx="190" cy="320" r="13"/><circle cx="204" cy="325" r="10"/><circle cx="178" cy="326" r="9"/></g>
+                  <g fill="#71bf85"><circle cx="612" cy="318" r="13"/><circle cx="598" cy="324" r="10"/><circle cx="625" cy="324" r="9"/></g>
+                  <!-- flowers -->
+                  <g class="flowers">
+                    <g transform="translate(92 350)"><path d="M0 0 V-13 M0 -6 q7 -4 10 -8" stroke="#4f9c69" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-16" r="4.5" fill="#ffd05e"/><circle cx="10" cy="-26" r="4" fill="#ff9aa8"/></g>
+                    <g transform="translate(712 356)"><path d="M0 0 V-13 M0 -6 q-7 -4 -10 -8" stroke="#4f9c69" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-16" r="4.5" fill="#ff9aa8"/><circle cx="-10" cy="-26" r="4" fill="#ffd05e"/></g>
+                    <g transform="translate(330 234)"><circle cx="0" cy="-10" r="4.5" fill="#fff4da"/><circle cx="11" cy="-16" r="4" fill="#ffd05e"/><path d="M0 0 V-7 M8 -2 V-12" stroke="#4f9c69" stroke-width="2.5" stroke-linecap="round"/></g>
+                    <g transform="translate(464 228)"><circle cx="0" cy="-11" r="4.5" fill="#ffc4d0"/><circle cx="-11" cy="-17" r="4" fill="#fff4da"/><path d="M0 0 V-8 M-8 -3 V-13" stroke="#4f9c69" stroke-width="2.5" stroke-linecap="round"/></g>
+                    <g transform="translate(568 250)"><circle cx="0" cy="-8" r="4" fill="#ffd05e"/><circle cx="9" cy="-13" r="3.6" fill="#ff9aa8"/><path d="M0 0 V-5 M7 -2 V-9" stroke="#4f9c69" stroke-width="2.2" stroke-linecap="round"/></g>
+                    <g transform="translate(232 250)"><circle cx="0" cy="-8" r="4" fill="#ff9aa8"/><circle cx="-9" cy="-13" r="3.6" fill="#ffd05e"/><path d="M0 0 V-5 M-7 -2 V-9" stroke="#4f9c69" stroke-width="2.2" stroke-linecap="round"/></g>
+                    <g transform="translate(170 398)"><circle cx="0" cy="-9" r="4" fill="#fff4da"/><circle cx="9" cy="-14" r="3.6" fill="#ff9aa8"/><path d="M0 0 V-6 M7 -2 V-10" stroke="#4f9c69" stroke-width="2.2" stroke-linecap="round"/></g>
+                    <g transform="translate(636 396)"><circle cx="0" cy="-9" r="4" fill="#ffd05e"/><circle cx="-9" cy="-14" r="3.6" fill="#fff4da"/><path d="M0 0 V-6 M-7 -2 V-10" stroke="#4f9c69" stroke-width="2.2" stroke-linecap="round"/></g>
+                    <g transform="translate(360 394)"><circle cx="0" cy="-8" r="3.8" fill="#ff9aa8"/><path d="M0 0 V-5" stroke="#4f9c69" stroke-width="2.2" stroke-linecap="round"/></g>
+                    <g transform="translate(444 398)"><circle cx="0" cy="-8" r="3.8" fill="#ffd05e"/><path d="M0 0 V-5" stroke="#4f9c69" stroke-width="2.2" stroke-linecap="round"/></g>
+                  </g>
+                  <!-- grass tufts -->
+                  <g stroke="#4f9c69" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7">
+                    <path d="M146 336 q2 -8 0 -12 M150 336 q3 -7 6 -9 M142 336 q0 -6 -4 -9"/>
+                    <path d="M660 338 q2 -8 0 -12 M664 338 q3 -7 6 -9 M656 338 q0 -6 -4 -9"/>
+                    <path d="M366 248 q2 -7 0 -11 M370 248 q3 -6 5 -8 M362 248 q0 -6 -4 -8"/>
+                    <path d="M432 250 q2 -7 0 -11 M436 250 q3 -6 5 -8 M428 250 q0 -6 -4 -8"/>
+                    <path d="M214 420 q2 -7 0 -11 M218 420 q3 -6 5 -8 M210 420 q0 -6 -4 -8"/>
+                    <path d="M590 420 q2 -7 0 -11 M594 420 q3 -6 5 -8 M586 420 q0 -6 -4 -8"/>
+                  </g>
+                </g>
+
+                <!-- front clouds -->
+                <g class="cloud cloud-f" transform="translate(212 510)" fill="#ffffff" opacity=".92">
+                  <ellipse cx="0" cy="18" rx="78" ry="19"/><circle cx="-34" cy="6" r="24"/><circle cx="6" cy="-2" r="30"/><circle cx="42" cy="8" r="22"/>
+                </g>
+                <g class="cloud cloud-g" transform="translate(596 514)" fill="#ffffff" opacity=".92">
+                  <ellipse cx="0" cy="18" rx="76" ry="19"/><circle cx="34" cy="6" r="24"/><circle cx="-6" cy="-2" r="30"/><circle cx="-42" cy="8" r="22"/>
+                </g>
+                <g class="cloud cloud-h" transform="translate(398 546)" fill="#ffffff" opacity=".9">
+                  <ellipse cx="0" cy="10" rx="104" ry="17"/><circle cx="-50" cy="2" r="20"/><circle cx="0" cy="-4" r="24"/><circle cx="50" cy="2" r="20"/>
+                </g>
+              </svg>
+
+              <div class="plots-layer" id="plotsLayer"></div>
+              <div class="critters-layer" id="crittersLayer"></div>
+              <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+              <div class="tips-layer" id="tipsLayer"></div>
+            </div>
+
+            <div class="hint-chip" id="hintChip">
+              <span class="hint-spark" id="hintSpark" aria-hidden="true"></span>
+              <span id="hintText">Tap a glowing bubble for a tip boost</span>
+            </div>
+            <div class="announce" id="announce" hidden>
+              <span class="announce-badge" id="announceBadge" aria-hidden="true"></span>
+              <div><strong id="announceTitle"></strong><span id="announceSub"></span></div>
+            </div>
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <section class="panel dock" aria-label="Treat shops">
+          <div class="dock-head">
+            <div class="dock-title">
+              <h2>Treat shops</h2>
+              <p id="dockHint">Tap a free plot, then pick a shop — or just tap a shop.</p>
+            </div>
+            <span class="dock-pill" id="dockPill">6 treats</span>
+          </div>
+          <div class="dock-scroll" id="shopDock"></div>
+        </section>
+      </section>
+
+      <aside class="panel inspector" id="inspector" aria-label="Details"></aside>
+    </main>
+  </div>
+
+  <!-- landing screen -->
+  <div class="landing" id="landing">
+    <div class="landing-decor" aria-hidden="true">
+      <span class="landing-cloud lc1"></span><span class="landing-cloud lc2"></span><span class="landing-cloud lc3"></span>
+      <span class="landing-sun"></span>
+      <span class="landing-spark ls1">✦</span><span class="landing-spark ls2">✦</span><span class="landing-spark ls3">✦</span>
+    </div>
+    <div class="landing-card" role="dialog" aria-modal="true" aria-labelledby="landingTitle">
+      <div class="landing-art" id="landingArt" aria-hidden="true"></div>
+      <span class="landing-kicker"><i aria-hidden="true">✦</i> A cozy little tycoon</span>
+      <h1 id="landingTitle">Cloudberry <span>Café</span></h1>
+      <p class="landing-lead">Build a floating village of treat shops, one happy guest at a time.</p>
+      <div class="landing-chips" aria-label="Game features">
+        <span><i aria-hidden="true">✓</i> No timers</span>
+        <span><i aria-hidden="true">✓</i> No losing</span>
+        <span><i aria-hidden="true">✓</i> Saves automatically</span>
+      </div>
+      <button class="btn-play" id="playBtn" type="button"><span>Play</span><i id="playArrow" aria-hidden="true"></i></button>
+      <p class="landing-foot" id="landingFoot">Easygoing from the very first tap.</p>
+      <button class="landing-fresh" id="landingFreshBtn" type="button" hidden>Start a fresh café</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+  </div>
+
+  <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+  <script src="art.js" defer></script>
+  <script src="game.js" defer></script>
+</body>
+</html>
